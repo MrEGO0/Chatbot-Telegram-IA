@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram AI | Assistente Inteligente</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+    <script defer src="/static/script.js"></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="logo">➤</div>
+            <div>
+                <h2>Telegram AI</h2>
+                <small>Assistente inteligente</small>
+            </div>
+        </div>
+
+        <button id="new-chat" class="new-chat">
+            ＋ Nova conversa
+        </button>
+
+        <p class="section-label">CONVERSAS</p>
+        <div id="history"></div>
+
+        <div class="sidebar-footer">
+            <button id="export">↓ Exportar conversa</button>
+            <button id="theme">◐ Alterar tema</button>
+            <p>Powered by Groq</p>
+            <small>FastAPI · Python · Telegram</small>
+        </div>
+    </aside>
+
+    <main>
+        <header>
+            <button id="menu" aria-label="Abrir menu">☰</button>
+            <div>
+                <strong>Assistente educacional</strong>
+                <small>GPT-OSS 120B</small>
+            </div>
+            <span class="status">● API local</span>
+        </header>
+
+        <section id="messages" aria-live="polite">
+            <div id="welcome">
+                <div class="hero-logo">✦</div>
+                <span class="eyebrow">INTELIGÊNCIA ARTIFICIAL</span>
+                <h1>Como posso ajudar você?</h1>
+                <p>Aprenda, explore novas ideias e tire suas dúvidas.</p>
+
+                <div class="suggestions">
+                    <button data-prompt="Explique o que é inteligência artificial.">
+                        <span>✦</span>
+                        <strong>Inteligência artificial</strong>
+                        <small>Explore novas tecnologias</small>
+                    </button>
+                    <button data-prompt="Ensine os conceitos básicos de Python.">
+                        <span>⌘</span>
+                        <strong>Programação</strong>
+                        <small>Aprenda a desenvolver</small>
+                    </button>
+                    <button data-prompt="Como posso organizar melhor meus estudos?">
+                        <span>▤</span>
+                        <strong>Estudos</strong>
+                        <small>Aprenda algo novo</small>
+                    </button>
+                    <button data-prompt="Me dê ideias criativas de projetos de tecnologia.">
+                        <span>⚡</span>
+                        <strong>Criatividade</strong>
+                        <small>Descubra novas ideias</small>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="composer">
+            <form id="chat-form">
+                <textarea id="message"
+                    placeholder="Digite sua mensagem..."
+                    maxlength="2000"
+                    rows="2"
+                    aria-label="Mensagem"
+                    required></textarea>
+                <div class="composer-actions">
+                    <small id="counter">0 / 2000</small>
+                    <button id="send" type="submit" aria-label="Enviar">➤</button>
+                </div>
+            </form>
+            <p>A IA pode cometer erros. Verifique informações importantes.</p>
+        </footer>
+    </main>
+</body>
+</html>
