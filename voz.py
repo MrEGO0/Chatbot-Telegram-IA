@@ -1,3 +1,4 @@
+import logging
 import os
 import hashlib
 import httpx
@@ -6,6 +7,7 @@ from fastapi import APIRouter, HTTPException
 from fastapi.responses import Response
 from pydantic import BaseModel
 
+logger = logging.getLogger("uvicorn.error")
 router = APIRouter()
 MODEL = 's3-pro-free'
 
@@ -68,8 +70,10 @@ async def voz(body: Texto):
                 async with httpx.AsyncClient(timeout=40, follow_redirects=False) as client:
                     r = await client.post('https://api.fish.audio/v1/tts', headers={'Authorization': 'Bearer '+key, 'model': MODEL}, json={'text': text, 'reference_id': voice, 'format': 'mp3'})
                 if r.status_code != 200 or not r.headers.get('content-type', '').startswith('audio/') or not r.content:
+                    logger.error('Fish Audio | HTTP: %s | Content-Type: %s | Modelo: %s', r.status_code, r.headers.get('content-type'), MODEL)
                     raise HTTPException(502, 'Modelo gratuito indisponível. Nenhum modelo pago será usado.')
-            except httpx.HTTPError:
+            except httpx.HTTPError as exc:
+                logger.error("Fish Audio | Falha de transporte: %s", type(exc).__name__)
                 raise HTTPException(502, 'Serviço de voz indisponível.')
             await db.execute('INSERT INTO public.voice_cache(key,data) VALUES (%s,%s) ON CONFLICT DO NOTHING', (digest, r.content))
             await db.execute("INSERT INTO public.voice_logs(status, bytes_used) VALUES ('success', 0)")
