@@ -71,6 +71,21 @@ async def voz(body: Texto):
                     r = await client.post('https://api.fish.audio/v1/tts', headers={'Authorization': 'Bearer '+key, 'model': MODEL}, json={'text': text, 'reference_id': voice, 'format': 'mp3'})
                 if r.status_code != 200 or not r.headers.get('content-type', '').startswith('audio/') or not r.content:
                     logger.error('Fish Audio | HTTP: %s | Content-Type: %s | Modelo: %s', r.status_code, r.headers.get('content-type'), MODEL)
+                    try:
+                        payload = r.json()
+                        if isinstance(payload, dict):
+                            detail = payload.get('detail', payload.get('message', payload.get('error', '')))
+                            if isinstance(detail, dict):
+                                detail = detail.get('message', detail.get('code', ''))
+                            if isinstance(detail, str):
+                                for secret in (key, text, voice, url):
+                                    if secret:
+                                        detail = detail.replace(secret, '[redacted]')
+                                logger.error('Fish Audio | Detalhe: %s', ' '.join(detail.split())[:500])
+                            else:
+                                logger.error('Fish Audio | Detalhe estruturado omitido')
+                    except ValueError:
+                        logger.error('Fish Audio | Resposta sem JSON válido')
                     raise HTTPException(502, 'Modelo gratuito indisponível. Nenhum modelo pago será usado.')
             except httpx.HTTPError as exc:
                 logger.error("Fish Audio | Falha de transporte: %s", type(exc).__name__)
